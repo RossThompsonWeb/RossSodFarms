@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import Container from '@components/ui/Container.astro';
+import Section from '@components/ui/Section.astro';
+import Button from '@components/ui/Button.astro';
+import { siteConfig } from '@config/site.config';
+---
+
+<BaseLayout
+  title="Thank You"
+  description="Your message has been sent."
+  noindex={true}
+>
+  <Header />
+  <main>
+    <Section padding="lg">
+      <Container size="sm">
+        <div class="text-center py-12">
+          <h1 class="font-heading font-bold text-3xl md:text-4xl text-text">
+            Thank you for reaching out
+          </h1>
+          <p class="mt-4 text-lg text-text-muted">
+            We've received your message and will get back to you within one business day.
+          </p>
+          <div class="mt-8">
+            <Button href="/">
+              Back to home
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </Section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Optional: form submission redirect is handled by data-netlify-redirect or Netlify UI
+# [[redirects]]
+#   from = "/contact"
+#   to = "/thank-you"
+#   status = 200
+#   conditions = {Role = ["form-submission"]}

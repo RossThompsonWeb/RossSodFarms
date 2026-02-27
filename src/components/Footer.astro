@@ -1,0 +1,78 @@
+---
+import Container from '@components/ui/Container.astro';
+import { siteConfig } from '@config/site.config';
+
+const nav = siteConfig.nav;
+const socials = siteConfig.socials;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-background-alt border-t border-border">
+  <Container class="py-12 md:py-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="/" class="font-heading font-semibold text-lg text-text hover:text-primary">
+          {siteConfig.brand.name}
+        </a>
+        <p class="mt-2 text-sm text-text-muted">
+          {siteConfig.brand.tagline}
+        </p>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-text uppercase tracking-wider">Navigation</h3>
+        <ul class="mt-4 space-y-2">
+          {nav.links.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-text-muted hover:text-primary transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-text uppercase tracking-wider">Contact</h3>
+        <ul class="mt-4 space-y-2 text-sm text-text-muted">
+          {siteConfig.contact.email && (
+            <li>
+              <a href={`mailto:${siteConfig.contact.email}`} class="hover:text-primary transition-colors">
+                {siteConfig.contact.email}
+              </a>
+            </li>
+          )}
+          {siteConfig.contact.phone && (
+            <li>
+              <a href={`tel:${siteConfig.contact.phone.replace(/\D/g, '')}`} class="hover:text-primary transition-colors">
+                {siteConfig.contact.phone}
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-text uppercase tracking-wider">Follow us</h3>
+        <ul class="mt-4 flex flex-wrap gap-4">
+          {socials.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-text-muted hover:text-primary transition-colors"
+                aria-label={s.label || s.platform}
+              >
+                {s.label || s.platform}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-text-muted">
+      <p>© {currentYear} {siteConfig.brand.name}. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="/privacy" class="hover:text-primary transition-colors">Privacy</a>
+      </div>
+    </div>
+  </Container>
+</footer>

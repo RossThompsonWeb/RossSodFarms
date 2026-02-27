@@ -1,0 +1,83 @@
+---
+import Container from '@components/ui/Container.astro';
+import Section from '@components/ui/Section.astro';
+import Button from '@components/ui/Button.astro';
+import Input from '@components/ui/Input.astro';
+import Textarea from '@components/ui/Textarea.astro';
+import Reveal from '@components/motion/Reveal.astro';
+import { siteConfig } from '@config/site.config';
+
+interface Props {
+  animate?: boolean;
+}
+
+const animate = Astro.props.animate ?? siteConfig.sections?.animationsEnabled ?? true;
+const c = siteConfig.contact;
+---
+
+<Section id="contact" padding="lg">
+  <Container>
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+      <Reveal enabled={animate}>
+        <div>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl text-text">
+            Get in Touch
+          </h2>
+          <p class="mt-4 text-text-muted text-lg">
+            Have a question or ready to get started? Send us a message and we'll get back to you within one business day.
+          </p>
+          <div class="mt-8 space-y-4">
+            {c.email && (
+              <p class="flex items-center gap-3">
+                <span class="text-primary font-medium">Email:</span>
+                <a href={`mailto:${c.email}`} class="text-text hover:text-primary">{c.email}</a>
+              </p>
+            )}
+            {c.phone && (
+              <p class="flex items-center gap-3">
+                <span class="text-primary font-medium">Phone:</span>
+                <a href={`tel:${c.phone.replace(/\D/g, '')}`} class="text-text hover:text-primary">{c.phone}</a>
+              </p>
+            )}
+            {c.address && (
+              <p class="flex items-start gap-3">
+                <span class="text-primary font-medium shrink-0">Address:</span>
+                <span class="text-text-muted">{c.address}</span>
+              </p>
+            )}
+            {c.businessHours && c.businessHours.length > 0 && (
+              <div class="pt-4">
+                <p class="font-medium text-text mb-2">Business hours</p>
+                <ul class="space-y-1 text-text-muted">
+                  {c.businessHours.map((h) => (
+                    <li>{h.days}: {h.hours}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </Reveal>
+      <Reveal enabled={animate} direction="left">
+        <form
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          action="/thank-you"
+          class="space-y-6"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hidden">
+            <label>Don't fill this out: <input name="bot-field" /></label>
+          </p>
+          <Input name="name" label="Name" required autocomplete="name" />
+          <Input name="email" type="email" label="Email" required autocomplete="email" />
+          <Input name="phone" type="tel" label="Phone" autocomplete="tel" />
+          <Textarea name="message" label="Message" required rows={5} />
+          <Button type="submit">Send message</Button>
+        </form>
+      </Reveal>
+    </div>
+  </Container>
+</Section>

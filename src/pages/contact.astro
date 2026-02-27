@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import Contact from '@components/sections/Contact.astro';
+import { siteConfig } from '@config/site.config';
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Contact ${siteConfig.brand.name} – ${siteConfig.contact.email}. ${siteConfig.brand.tagline}`}
+>
+  <Header />
+  <main>
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

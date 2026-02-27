@@ -1,0 +1,48 @@
+---
+/**
+ * SEO component: title, meta description, canonical, OG, Twitter.
+ * Uses site config by default; pass props to override per page.
+ */
+import { siteConfig } from '@config/site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, canonical, ogImage, noindex = false } = Astro.props;
+
+const seoTitle = title
+  ? siteConfig.seo.titleTemplate.replace('%s', title)
+  : siteConfig.seo.defaultTitle;
+const seoDescription = description ?? siteConfig.seo.defaultDescription;
+const baseUrl = siteConfig.seo.siteUrl.replace(/\/$/, '');
+const canonicalUrl = canonical ? `${baseUrl}${canonical.startsWith('/') ? canonical : `/${canonical}`}` : baseUrl + (Astro.url.pathname === '/' ? '' : Astro.url.pathname);
+const imageUrl = ogImage?.startsWith('http') ? ogImage : `${baseUrl}${ogImage?.startsWith('/') ? ogImage : `/${ogImage || siteConfig.seo.ogImage}`}`;
+---
+
+<title>{seoTitle}</title>
+<meta name="description" content={seoDescription} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content={seoTitle} />
+<meta property="og:description" content={seoDescription} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:site_name" content={siteConfig.brand.name} />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={seoTitle} />
+<meta name="twitter:description" content={seoDescription} />
+<meta name="twitter:image" content={imageUrl} />
+{siteConfig.seo.twitterHandle && (
+  <meta name="twitter:site" content={siteConfig.seo.twitterHandle} />
+)}

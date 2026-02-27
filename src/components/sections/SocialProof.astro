@@ -1,0 +1,33 @@
+---
+import Container from '@components/ui/Container.astro';
+import Reveal from '@components/motion/Reveal.astro';
+import { siteConfig } from '@config/site.config';
+
+interface Props {
+  animate?: boolean;
+}
+
+const animate = Astro.props.animate ?? siteConfig.sections?.animationsEnabled ?? true;
+const stats = siteConfig.stats ?? [
+  { value: '15+', label: 'Years in Business' },
+  { value: '2,500+', label: 'Happy Customers' },
+  { value: '4.9', label: 'Average Rating' },
+];
+---
+
+<section class="py-12 md:py-16 bg-background border-y border-border">
+  <Container>
+    <Reveal enabled={animate}>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 text-center">
+        {stats.map((stat) => (
+          <div>
+            <div class="font-heading font-bold text-3xl md:text-4xl text-primary">
+              {stat.value}
+            </div>
+            <div class="mt-1 text-sm md:text-base text-text-muted">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </Reveal>
+  </Container>
+</section>

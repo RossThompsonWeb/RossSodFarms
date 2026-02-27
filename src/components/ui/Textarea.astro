@@ -1,0 +1,34 @@
+---
+interface Props {
+  name: string;
+  label?: string;
+  placeholder?: string;
+  required?: boolean;
+  rows?: number;
+  class?: string;
+}
+
+const { name, label, placeholder, required = false, rows = 4, class: className = '' } = Astro.props;
+
+const inputId = `textarea-${name}`;
+const inputClass = 'mt-1 block w-full rounded-lg border border-border bg-background px-4 py-2.5 text-text shadow-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-y min-h-[100px]';
+---
+
+<div class={className}>
+  {label && (
+    <label for={inputId} class="block text-sm font-medium text-text">
+      {label}
+      {required && <span class="text-primary" aria-hidden="true"> *</span>}
+    </label>
+  )}
+  <textarea
+    id={inputId}
+    name={name}
+    placeholder={placeholder}
+    required={required}
+    rows={rows}
+    class={inputClass}
+  >
+    <slot />
+  </textarea>
+</div>

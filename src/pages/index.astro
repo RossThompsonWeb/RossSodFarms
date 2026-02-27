@@ -1,0 +1,58 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import { siteConfig } from '@config/site.config';
+import type { HomeSectionId } from '@config/site.config';
+
+import Hero from '@components/sections/Hero.astro';
+import SocialProof from '@components/sections/SocialProof.astro';
+import Services from '@components/sections/Services.astro';
+import About from '@components/sections/About.astro';
+import Gallery from '@components/sections/Gallery.astro';
+import Testimonials from '@components/sections/Testimonials.astro';
+import FAQ from '@components/sections/FAQ.astro';
+import Pricing from '@components/sections/Pricing.astro';
+import CTA from '@components/sections/CTA.astro';
+import Contact from '@components/sections/Contact.astro';
+import FooterCTA from '@components/sections/FooterCTA.astro';
+import Stats from '@components/sections/Stats.astro';
+import Process from '@components/sections/Process.astro';
+import Team from '@components/sections/Team.astro';
+import Map from '@components/sections/Map.astro';
+
+const sectionMap: Record<HomeSectionId, typeof Hero> = {
+  Hero,
+  SocialProof,
+  Services,
+  About,
+  Gallery,
+  Testimonials,
+  FAQ,
+  Pricing,
+  CTA,
+  Contact,
+  FooterCTA,
+  Stats,
+  Process,
+  Team,
+  Map,
+};
+
+const sections = siteConfig.homeSections;
+---
+
+<BaseLayout
+  title={undefined}
+  description={siteConfig.seo.defaultDescription}
+>
+  <Header />
+  <main>
+    {sections.map((id) => {
+      const Component = sectionMap[id];
+      if (!Component) return null;
+      return <Component />;
+    })}
+  </main>
+  <Footer />
+</BaseLayout>

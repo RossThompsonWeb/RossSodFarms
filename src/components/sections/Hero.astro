@@ -1,0 +1,59 @@
+---
+import Container from '@components/ui/Container.astro';
+import Button from '@components/ui/Button.astro';
+import Reveal from '@components/motion/Reveal.astro';
+import { siteConfig } from '@config/site.config';
+
+interface Props {
+  variant?: 'split' | 'simple';
+  animate?: boolean;
+}
+
+const variant = Astro.props.variant ?? siteConfig.sections?.hero ?? 'split';
+const animate = Astro.props.animate ?? siteConfig.sections?.animationsEnabled ?? true;
+---
+
+<section class="relative overflow-hidden bg-background-alt py-16 md:py-24 lg:py-32">
+  <Container size="lg" class="relative z-10">
+    <div class:list={[
+      'grid gap-12 items-center',
+      variant === 'split' ? 'lg:grid-cols-2 lg:gap-16' : 'max-w-3xl mx-auto text-center'
+    ]}>
+      <div class={variant === 'simple' ? 'text-center' : ''}>
+        <Reveal enabled={animate}>
+          <h1 class="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-text leading-tight">
+            {siteConfig.brand.tagline || `Welcome to ${siteConfig.brand.name}`}
+          </h1>
+        </Reveal>
+        <Reveal enabled={animate} delay={80}>
+          <p class="mt-6 text-lg md:text-xl text-text-muted max-w-xl mx-auto">
+            We deliver quality and reliability you can count on. Get in touch today for a free quote.
+          </p>
+        </Reveal>
+        <Reveal enabled={animate} delay={160}>
+          <div class="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
+            <Button href={siteConfig.primaryCTA.href} size="lg">
+              {siteConfig.primaryCTA.label}
+            </Button>
+            <Button href="/contact" variant="outline" size="lg">
+              Contact Us
+            </Button>
+          </div>
+        </Reveal>
+      </div>
+      {variant === 'split' && (
+        <Reveal enabled={animate} direction="left" delay={100}>
+          <div class="relative aspect-square max-w-md mx-auto lg:max-w-none rounded-2xl bg-primary/10 flex items-center justify-center">
+            <img
+              src={siteConfig.brand.logo}
+              alt={siteConfig.brand.name}
+              class="w-2/3 h-auto object-contain"
+              width="320"
+              height="320"
+            />
+          </div>
+        </Reveal>
+      )}
+    </div>
+  </Container>
+</section>

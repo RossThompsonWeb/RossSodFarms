@@ -1,0 +1,47 @@
+---
+/**
+ * Hover: subtle lift/scale/shadow on hover. CSS-only.
+ * Respects prefers-reduced-motion (vars set to 0 in global.css).
+ */
+interface Props {
+  /** lift | scale | shadow | all */
+  effect?: 'lift' | 'scale' | 'shadow' | 'all';
+  class?: string;
+}
+
+const { effect = 'all', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['hover-motion', `hover-motion-${effect}`, className]}
+>
+  <slot />
+</div>
+
+<style>
+  .hover-motion {
+    transition:
+      transform var(--motion-duration) var(--motion-easing),
+      box-shadow var(--motion-duration) var(--motion-easing);
+  }
+  .hover-motion-lift:hover {
+    transform: translateY(var(--motion-hover-lift, -4px));
+  }
+  .hover-motion-scale:hover {
+    transform: scale(var(--motion-hover-scale, 1.02));
+  }
+  .hover-motion-shadow:hover {
+    box-shadow: 0 10px 40px -10px rgb(0 0 0 / 0.15);
+  }
+  .hover-motion-all:hover {
+    transform: translateY(var(--motion-hover-lift, -4px)) scale(var(--motion-hover-scale, 1.02));
+    box-shadow: 0 var(--motion-hover-shadow, 12px) 24px -12px rgb(0 0 0 / 0.15);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hover-motion,
+    .hover-motion:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+</style>

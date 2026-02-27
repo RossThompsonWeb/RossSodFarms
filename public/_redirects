@@ -1,0 +1,5 @@
+# SPA-style fallback (optional): uncomment if you add client-side routing later
+# /*    /index.html   200
+
+# Form submit success: Netlify Forms will redirect via form action or dashboard
+# No rule required if form action="/thank-you"

@@ -1,0 +1,35 @@
+---
+import Container from '@components/ui/Container.astro';
+import Button from '@components/ui/Button.astro';
+import Reveal from '@components/motion/Reveal.astro';
+import { siteConfig } from '@config/site.config';
+
+interface Props {
+  animate?: boolean;
+}
+
+const animate = Astro.props.animate ?? siteConfig.sections?.animationsEnabled ?? true;
+---
+
+<section class="py-12 md:py-16 bg-primary text-white">
+  <Container>
+    <Reveal enabled={animate}>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <div>
+          <h2 class="font-heading font-bold text-2xl md:text-3xl">
+            {siteConfig.brand.tagline}
+          </h2>
+          <p class="mt-2 text-white/90">
+            {siteConfig.primaryCTA.label} — we're here to help.
+          </p>
+        </div>
+        <Button
+          href={siteConfig.primaryCTA.href}
+          class="!bg-white !text-primary hover:!bg-white/95 shrink-0"
+        >
+          {siteConfig.primaryCTA.label}
+        </Button>
+      </div>
+    </Reveal>
+  </Container>
+</section>

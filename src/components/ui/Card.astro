@@ -1,0 +1,23 @@
+---
+interface Props {
+  href?: string;
+  padding?: 'none' | 'sm' | 'md';
+  class?: string;
+}
+
+const { href, padding = 'md', class: className = '' } = Astro.props;
+
+const paddings = {
+  none: '',
+  sm: 'p-4',
+  md: 'p-6',
+};
+
+const base = 'rounded-xl border border-border bg-background shadow-sm transition-shadow duration-200 hover:shadow-md';
+const classes = [base, paddings[padding], className].filter(Boolean).join(' ');
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class={classes} href={href}>
+  <slot />
+</Tag>

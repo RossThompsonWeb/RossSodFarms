@@ -1,0 +1,55 @@
+---
+import Container from '@components/ui/Container.astro';
+import Section from '@components/ui/Section.astro';
+import Reveal from '@components/motion/Reveal.astro';
+import Stagger from '@components/motion/Stagger.astro';
+import Hover from '@components/motion/Hover.astro';
+
+interface Props {
+  images?: { src: string; alt: string }[];
+  animate?: boolean;
+}
+
+const images = Astro.props.images ?? [
+  { src: 'https://placehold.co/600x400/f0fdfa/0f766e?text=Project+1', alt: 'Project 1' },
+  { src: 'https://placehold.co/600x400/f0fdfa/0f766e?text=Project+2', alt: 'Project 2' },
+  { src: 'https://placehold.co/600x400/f0fdfa/0f766e?text=Project+3', alt: 'Project 3' },
+  { src: 'https://placehold.co/600x400/f0fdfa/0f766e?text=Project+4', alt: 'Project 4' },
+  { src: 'https://placehold.co/600x400/f0fdfa/0f766e?text=Project+5', alt: 'Project 5' },
+  { src: 'https://placehold.co/600x400/f0fdfa/0f766e?text=Project+6', alt: 'Project 6' },
+];
+const animate = Astro.props.animate ?? true;
+---
+
+<Section id="gallery" padding="lg">
+  <Container>
+    <Reveal enabled={animate}>
+      <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-text">
+          Our Work
+        </h2>
+        <p class="mt-4 text-text-muted text-lg">
+          A few recent projects we're proud of.
+        </p>
+      </div>
+    </Reveal>
+    <Stagger enabled={animate} staggerDelay={60}>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {images.map((img) => (
+          <Hover effect="scale">
+            <div class="rounded-xl overflow-hidden border border-border bg-background-alt aspect-[4/3]">
+              <img
+                src={img.src}
+                alt={img.alt}
+                class="w-full h-full object-cover"
+                width="600"
+                height="400"
+                loading="lazy"
+              />
+            </div>
+          </Hover>
+        ))}
+      </div>
+    </Stagger>
+  </Container>
+</Section>

@@ -1,0 +1,89 @@
+---
+import Container from '@components/ui/Container.astro';
+import Button from '@components/ui/Button.astro';
+import { siteConfig } from '@config/site.config';
+
+const currentPath = Astro.url.pathname;
+const nav = siteConfig.nav;
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+  <Container>
+    <nav class="flex items-center justify-between h-16 md:h-18 gap-6" aria-label="Main navigation">
+      <a href="/" class="flex items-center gap-2 shrink-0 font-heading font-semibold text-xl text-text hover:text-primary transition-colors">
+        {siteConfig.brand.logo ? (
+          <img src={siteConfig.brand.logo} alt={siteConfig.brand.name} class="h-8 md:h-9 w-auto" width="120" height="36" />
+        ) : (
+          siteConfig.brand.name
+        )}
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        {nav.links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'text-sm font-medium transition-colors',
+              currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+                ? 'text-primary'
+                : 'text-text hover:text-primary'
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+      <div class="flex items-center gap-4">
+        {nav.ctaLabel && nav.ctaHref && (
+          <Button href={nav.ctaHref} size="sm" class="hidden sm:inline-flex">
+            {nav.ctaLabel}
+          </Button>
+        )}
+        <!-- Mobile menu button -->
+        <button
+          type="button"
+          class="md:hidden p-2 rounded-lg text-text hover:bg-background-alt focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-mobile-menu-toggle
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-border" aria-hidden="true">
+      <div class="flex flex-col gap-2">
+        {nav.links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
+              currentPath === link.href ? 'text-primary bg-primary/10' : 'text-text hover:bg-background-alt'
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+        {nav.ctaLabel && nav.ctaHref && (
+          <Button href={nav.ctaHref} size="md" class="mt-2 w-full justify-center">
+            {nav.ctaLabel}
+          </Button>
+        )}
+      </div>
+    </div>
+  </Container>
+</header>
+
+<script>
+  document.querySelector('[data-mobile-menu-toggle]')?.addEventListener('click', () => {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.querySelector('[data-mobile-menu-toggle]');
+    if (!menu || !btn) return;
+    const isOpen = menu.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isOpen));
+    menu.setAttribute('aria-hidden', String(isOpen));
+  });
+</script>

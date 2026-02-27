@@ -1,0 +1,66 @@
+---
+/**
+ * Reveal: scroll-into-view fade/slide. Uses Intersection Observer.
+ * Respects prefers-reduced-motion (CSS vars set to 0 in global.css).
+ */
+import { motionConfig } from '@config/motion.config';
+
+interface Props {
+  /** Direction: up | down | left | right */
+  direction?: 'up' | 'down' | 'left' | 'right';
+  /** Delay before starting (ms) */
+  delay?: number;
+  /** Only animate when section animations are enabled (passed from parent) */
+  enabled?: boolean;
+  class?: string;
+}
+
+const { direction = 'up', delay = 0, enabled = true, class: className = '' } = Astro.props;
+
+const directionMap = {
+  up: 'translateY(var(--motion-distance, 24px))',
+  down: 'translateY(calc(-1 * var(--motion-distance, 24px)))',
+  left: 'translateX(var(--motion-distance, 24px))',
+  right: 'translateX(calc(-1 * var(--motion-distance, 24px)))',
+};
+
+const initialTransform = directionMap[direction];
+---
+
+<div
+  class:list={['reveal-ready', className]}
+  data-reveal
+  data-direction={direction}
+  data-delay={delay}
+  data-enabled={enabled}
+  style:opacity={enabled ? undefined : '1'}
+  style:transform={enabled ? undefined : 'none'}
+>
+  <slot />
+</div>
+
+<style>
+  [data-reveal].reveal-ready {
+    opacity: 0;
+    transform: translateY(var(--motion-distance, 24px));
+    transition:
+      opacity var(--motion-duration) var(--motion-easing),
+      transform var(--motion-duration) var(--motion-easing);
+    transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+  }
+  [data-reveal][data-direction='up'].reveal-ready { transform: translateY(var(--motion-distance, 24px)); }
+  [data-reveal][data-direction='down'].reveal-ready { transform: translateY(calc(-1 * var(--motion-distance, 24px))); }
+  [data-reveal][data-direction='left'].reveal-ready { transform: translateX(var(--motion-distance, 24px)); }
+  [data-reveal][data-direction='right'].reveal-ready { transform: translateX(calc(-1 * var(--motion-distance, 24px))); }
+  [data-reveal].reveal-visible {
+    opacity: 1;
+    transform: translate(0) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal].reveal-ready {
+      opacity: 1;
+      transform: none !important;
+      transition: none;
+    }
+  }
+</style>

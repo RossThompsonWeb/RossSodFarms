@@ -1,0 +1,47 @@
+---
+/**
+ * Stagger: stagger children reveal on scroll. Wrap children in a container.
+ * Uses CSS custom property --stagger-index (0, 1, 2...) for delay.
+ * Respects prefers-reduced-motion.
+ */
+interface Props {
+  /** Delay between each child (ms) - overrides motion.config */
+  staggerDelay?: number;
+  enabled?: boolean;
+  class?: string;
+}
+
+const { staggerDelay, enabled = true, class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['stagger-container', className]}
+  data-stagger
+  data-enabled={enabled}
+  data-stagger-delay={staggerDelay}
+>
+  <slot />
+</div>
+
+<style>
+  .stagger-container > * {
+    opacity: 0;
+    transform: translateY(var(--motion-distance, 24px));
+    transition:
+      opacity var(--motion-duration) var(--motion-easing),
+      transform var(--motion-duration) var(--motion-easing);
+    transition-delay: calc(var(--stagger-index, 0) * var(--stagger-delay, 80) * 1ms);
+  }
+  .stagger-container.reveal-visible > *,
+  .stagger-container.reveal-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stagger-container > * {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

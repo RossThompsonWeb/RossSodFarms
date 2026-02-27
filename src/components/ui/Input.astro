@@ -1,0 +1,36 @@
+---
+interface Props {
+  name: string;
+  type?: string;
+  label?: string;
+  placeholder?: string;
+  required?: boolean;
+  value?: string;
+  class?: string;
+  autocomplete?: string;
+}
+
+const { name, type = 'text', label, placeholder, required = false, value, class: className = '', autocomplete } = Astro.props;
+
+const inputId = `input-${name}`;
+const inputClass = 'mt-1 block w-full rounded-lg border border-border bg-background px-4 py-2.5 text-text shadow-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
+---
+
+<div class={className}>
+  {label && (
+    <label for={inputId} class="block text-sm font-medium text-text">
+      {label}
+      {required && <span class="text-primary" aria-hidden="true"> *</span>}
+    </label>
+  )}
+  <input
+    id={inputId}
+    name={name}
+    type={type}
+    placeholder={placeholder}
+    required={required}
+    value={value}
+    autocomplete={autocomplete}
+    class={inputClass}
+  />
+</div>

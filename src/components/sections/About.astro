@@ -1,0 +1,45 @@
+---
+import Container from '@components/ui/Container.astro';
+import Section from '@components/ui/Section.astro';
+import Button from '@components/ui/Button.astro';
+import Reveal from '@components/motion/Reveal.astro';
+import { siteConfig } from '@config/site.config';
+
+interface Props {
+  animate?: boolean;
+}
+
+const animate = Astro.props.animate ?? siteConfig.sections?.animationsEnabled ?? true;
+---
+
+<Section id="about" variant="alt" padding="lg">
+  <Container>
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <Reveal enabled={animate}>
+        <div>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl text-text">
+            About {siteConfig.brand.name}
+          </h2>
+          <p class="mt-6 text-text-muted text-lg leading-relaxed">
+            We're a local business built on trust and quality. For years we've been serving our
+            community with reliable, professional service and fair pricing.
+          </p>
+          <p class="mt-4 text-text-muted text-lg leading-relaxed">
+            When you work with us, you get a partner who shows up on time, communicates clearly,
+            and stands behind every job.
+          </p>
+          <div class="mt-8">
+            <Button href="/about">
+              Our story
+            </Button>
+          </div>
+        </div>
+      </Reveal>
+      <Reveal enabled={animate} direction="left">
+        <div class="rounded-2xl bg-primary/10 aspect-video flex items-center justify-center">
+          <span class="text-primary font-heading font-semibold text-lg">Your image or video</span>
+        </div>
+      </Reveal>
+    </div>
+  </Container>
+</Section>

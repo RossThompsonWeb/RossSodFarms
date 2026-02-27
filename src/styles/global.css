@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Theme tokens – overridable per client via inline style or data attributes.
+   Defaults use Sora + Inter and a neutral teal primary (see BaseLayout).
+   --------------------------------------------------------------------------- */
+:root {
+  /* Typography */
+  --font-heading: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Colors */
+  --color-primary: #0f766e;
+  --color-primary-hover: #0d9488;
+  --color-accent: #f59e0b;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-background: #ffffff;
+  --color-background-alt: #f9fafb;
+  --color-border: #e5e7eb;
+
+  /* Spacing / radius */
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Motion – used by motion components; reduced when prefers-reduced-motion */
+  --motion-duration: 500ms;
+  --motion-duration-slow: 700ms;
+  --motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-distance: 24px;
+  --motion-stagger: 80ms;
+  --motion-hover-lift: -4px;
+  --motion-hover-scale: 1.02;
+  --motion-hover-shadow: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-distance: 0px;
+    --motion-stagger: 0ms;
+    --motion-hover-lift: 0;
+    --motion-hover-scale: 1;
+    --motion-hover-shadow: 0;
+  }
+}
+
+/* Base */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-body text-text antialiased bg-background;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold tracking-tight text-text;
+  }
+
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl md:text-4xl; }
+  h3 { @apply text-2xl md:text-3xl; }
+  h4 { @apply text-xl md:text-2xl; }
+  h5 { @apply text-lg md:text-xl; }
+  h6 { @apply text-base md:text-lg; }
+
+  a {
+    @apply text-primary underline-offset-4 transition-colors duration-200;
+  }
+
+  a:hover {
+    @apply text-primary-hover;
+  }
+
+  /* Focus visible for accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+/* Utility for motion-aware reveal (class-based fallback) */
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(var(--motion-distance, 24px));
+  transition:
+    opacity var(--motion-duration) var(--motion-easing),
+    transform var(--motion-duration) var(--motion-easing);
+}
+
+.reveal-ready.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready {
+    opacity: 1;
+    transform: none;
+  }
+}

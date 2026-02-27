@@ -1,0 +1,43 @@
+---
+import Container from '@components/ui/Container.astro';
+import Section from '@components/ui/Section.astro';
+import Reveal from '@components/motion/Reveal.astro';
+import { siteConfig } from '@config/site.config';
+
+interface Props {
+  /** Embed URL (e.g. Google Maps iframe src) or placeholder */
+  embedUrl?: string;
+  animate?: boolean;
+}
+
+const embedUrl = Astro.props.embedUrl;
+const animate = Astro.props.animate ?? siteConfig.sections?.animationsEnabled ?? true;
+const address = siteConfig.contact.address;
+---
+
+<Section id="location" variant="alt" padding="none">
+  <Reveal enabled={animate}>
+    <div class="aspect-video w-full bg-background-alt flex flex-col items-center justify-center gap-4 p-8">
+      {embedUrl ? (
+        <iframe
+          src={embedUrl}
+          width="100%"
+          height="100%"
+          style="min-height: 400px; border: 0;"
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title="Location map"
+        />
+      ) : (
+        <>
+          <p class="font-heading font-semibold text-lg text-text">Find us</p>
+          {address && <p class="text-text-muted text-center max-w-md">{address}</p>}
+          <p class="text-sm text-text-muted">
+            Add an embed URL in the Map section (e.g. Google Maps iframe) or replace this block with your map component.
+          </p>
+        </>
+      )}
+    </div>
+  </Reveal>
+</Section>
